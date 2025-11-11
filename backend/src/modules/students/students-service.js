@@ -52,6 +52,7 @@ const addNewStudent = async (payload) => {
 const updateStudent = async (payload) => {
     const result = await addOrUpdateStudent(payload);
     if (!result.status) {
+        console.error("Update Student Error:", result);
         throw new ApiError(500, result.message);
     }
 
